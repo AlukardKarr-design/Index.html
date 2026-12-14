@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Intercambio de Regalos</title>
+  <title>Intercambio de Regalos Navideño</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
+      --bg: #071626;
+      --card: rgba(16, 36, 56, 0.92);
+      --card-2: rgba(7, 20, 34, 0.92);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #ef4444;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --border: rgba(255, 255, 255, 0.12);
+      --muted: #cbd5e1;
+      --accent: #dc2626;
+      --accent-2: #16a34a;
+      --gold: #fbbf24;
+      --border: rgba(255, 255, 255, 0.16);
     }
 
     * {
@@ -25,30 +25,113 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
+      background:
+        radial-gradient(circle at top, rgba(22, 101, 52, 0.45) 0%, rgba(15, 23, 42, 0.92) 55%, var(--bg) 100%);
       color: var(--text);
-      padding: 18px;
+      padding: 18px 18px 95px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Capa de copos de nieve cayendo */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -10%;
+      color: #ffffff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(18px, 50vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(-14px, 110vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Franja de pinos navideños en la parte inferior */
+    .pine-forest {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 76px;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 6px;
+      opacity: 0.9;
+    }
+
+    .pine {
+      font-size: 2.35rem;
+      line-height: 1;
+      filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.55));
+      transform-origin: bottom center;
+      animation: gentleBreeze 4.5s ease-in-out infinite;
+    }
+
+    .pine:nth-child(even) {
+      font-size: 2.85rem;
+      animation-delay: -1.8s;
+    }
+
+    @keyframes gentleBreeze {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.8deg); }
     }
 
     .app {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 560px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-top: 4px solid #ef4444;
+      border-radius: 22px;
       padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      margin-top: 10px;
-      margin-bottom: 30px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      margin-top: 8px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .pine-banner {
+      text-align: center;
+      font-size: 1.25rem;
+      letter-spacing: 6px;
+      margin-bottom: 4px;
     }
 
     h1 {
       margin: 0 0 6px;
       font-size: 1.55rem;
       text-align: center;
+      color: #fff;
     }
 
     .subtitle {
@@ -81,7 +164,7 @@
     }
 
     input:focus {
-      border-color: #38bdf8;
+      border-color: #4ade80;
     }
 
     .row-add {
@@ -113,14 +196,14 @@
     }
 
     .btn-add {
-      background: #0284c7;
+      background: linear-gradient(135deg, #16a34a, #15803d);
       color: #fff;
       white-space: nowrap;
     }
 
     .btn-primary {
       width: 100%;
-      background: linear-gradient(135deg, #ef4444, #dc2626);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       padding: 14px;
       font-size: 1.03rem;
@@ -150,7 +233,7 @@
       align-items: center;
       gap: 8px;
       background: var(--card-2);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(74, 222, 128, 0.35);
       padding: 7px 12px;
       border-radius: 999px;
       font-size: 0.9rem;
@@ -198,13 +281,13 @@
     }
 
     .name-btn:hover:not(:disabled) {
-      border-color: #f87171;
-      background: rgba(239, 68, 68, 0.12);
+      border-color: #4ade80;
+      background: rgba(22, 163, 74, 0.16);
     }
 
     .reveal-card {
-      background: linear-gradient(160deg, rgba(34, 197, 94, 0.15), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: linear-gradient(160deg, rgba(34, 197, 94, 0.18), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(74, 222, 128, 0.5);
       border-radius: 16px;
       padding: 20px;
       text-align: center;
@@ -220,9 +303,9 @@
 
     .budget-pill {
       display: inline-block;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fcd34d;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.88rem;
@@ -257,15 +340,30 @@
   </style>
 </head>
 <body>
+  <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+
+  <div class="pine-forest" aria-hidden="true">
+    <span class="pine">🎄</span>
+    <span class="pine">🌲</span>
+    <span class="pine">🎄</span>
+    <span class="pine">🌲</span>
+    <span class="pine">🎄</span>
+    <span class="pine">🌲</span>
+    <span class="pine">🎄</span>
+    <span class="pine">🌲</span>
+    <span class="pine">🎄</span>
+  </div>
+
   <div class="app">
+    <div class="pine-banner" aria-hidden="true">🌲 ❄️ 🎄 ❄️ 🌲</div>
     <h1>🎁 Intercambio de Regalos</h1>
-    <p class="subtitle">Sorteo secreto en tiempo real • Un solo turno por participante</p>
+    <p class="subtitle">Sorteo navideño en tiempo real • Un solo turno por participante</p>
 
     <!-- PANTALLA 1: CREAR SALA -->
     <section id="createView">
       <div class="field">
         <label for="roomTitle">Nombre del intercambio</label>
-        <input id="roomTitle" type="text" placeholder="Ej. Intercambio Familiar 2026" />
+        <input id="roomTitle" type="text" placeholder="Ej. Intercambio Navideño 2026" />
       </div>
 
       <div class="field">
@@ -283,7 +381,7 @@
       </div>
 
       <button id="createRoomBtn" type="button" class="btn-primary">
-        Crear sorteo y generar enlace
+        🎄 Crear sorteo y generar enlace
       </button>
       <div id="createMsg" class="msg"></div>
     </section>
@@ -302,7 +400,7 @@
       </div>
 
       <h2 id="roomHeading" style="margin: 0 0 6px; font-size: 1.3rem;"></h2>
-      <div id="roomBudget" style="color: #fcd34d; font-size: 0.92rem; margin-bottom: 12px;"></div>
+      <div id="roomBudget" style="color: var(--gold); font-size: 0.92rem; margin-bottom: 12px;"></div>
 
       <!-- Vista cuando este dispositivo ya tomó su turno -->
       <div id="myAssignmentBox" class="reveal-card hidden">
@@ -339,6 +437,27 @@
       </div>
     </section>
   </div>
+
+  <script>
+    // Copos de nieve cayendo en pantalla
+    (function createSnowflakes() {
+      const layer = document.getElementById("snowLayer");
+      if (!layer) return;
+      const flakes = ["❄", "❅", "❆", "•"];
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "snowflake";
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = `${Math.random() * 100}%`;
+        span.style.fontSize = `${0.85 + Math.random() * 1.05}rem`;
+        span.style.opacity = `${0.45 + Math.random() * 0.5}`;
+        span.style.animationDuration = `${7 + Math.random() * 8}s`;
+        span.style.animationDelay = `-${Math.random() * 10}s`;
+        layer.appendChild(span);
+      }
+    })();
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -421,7 +540,7 @@
         chip.className = "chip";
 
         const label = document.createElement("span");
-        label.textContent = name;
+        label.textContent = `🎄 ${name}`;
 
         const removeBtn = document.createElement("button");
         removeBtn.type = "button";
@@ -548,7 +667,7 @@
       shareUrlInputEl.value = shareUrl;
 
       const waText = encodeURIComponent(
-        `¡Hola! Entra a este enlace para tomar tu turno en el intercambio de regalos: ${shareUrl}`
+        `🎄 ¡Hola! Entra a este enlace para tomar tu turno en el intercambio navideño: ${shareUrl}`
       );
       whatsappBtn.href = `https://wa.me/?text=${waText}`;
 
@@ -573,101 +692,4 @@
         myBudgetBadgeEl.textContent = `Presupuesto: ${currentRoomData.budget}`;
         myBudgetBadgeEl.classList.remove("hidden");
       } else {
-        roomBudgetEl.textContent = "";
-        myBudgetBadgeEl.classList.add("hidden");
-      }
-
-      const available = currentRoomData.available || [];
-      const total = (currentRoomData.participants || []).length;
-      const claimedCount = total - available.length;
-
-      remainingCountEl.textContent = `Disponibles: ${available.length}`;
-      claimedCountEl.textContent = `Tomados: ${claimedCount}`;
-
-      const savedPick = getSavedPick(currentRoomId);
-      const claimedMap = currentRoomData.claimed || {};
-
-      // Bloqueo estricto: si este dispositivo ya eligió su nombre, ya no puede volver a elegir
-      if (savedPick && savedPick.picker && savedPick.target) {
-        pickSectionEl.classList.add("hidden");
-        myAssignmentBoxEl.classList.remove("hidden");
-        myPickerNameEl.textContent = savedPick.picker;
-        myTargetNameEl.textContent = savedPick.target;
-        return;
-      }
-
-      pickSectionEl.classList.remove("hidden");
-      myAssignmentBoxEl.classList.add("hidden");
-      availableNamesGridEl.innerHTML = "";
-
-      if (available.length === 0) {
-        roomMsgEl.textContent = "Todos los participantes ya tomaron su turno.";
-        roomMsgEl.className = "msg";
-        return;
-      }
-
-      available.forEach((name) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "name-btn";
-        btn.textContent = name;
-        btn.disabled = isPicking || Boolean(claimedMap[name]);
-        btn.addEventListener("click", () => handlePickName(name));
-        availableNamesGridEl.appendChild(btn);
-      });
-    }
-
-    async function handlePickName(chosenName) {
-      if (isPicking || !currentRoomId) return;
-
-      // Bloqueo extra si ya existe un turno guardado en este dispositivo
-      if (getSavedPick(currentRoomId)) {
-        renderRoom();
-        return;
-      }
-
-      isPicking = true;
-      roomMsgEl.textContent = "Registrando tu turno...";
-      roomMsgEl.className = "msg";
-
-      const roomRef = doc(db, "rooms", currentRoomId);
-
-      try {
-        const assignedTarget = await runTransaction(db, async (tx) => {
-          const sfDoc = await tx.get(roomRef);
-          if (!sfDoc.exists()) {
-            throw new Error("La sala no existe.");
-          }
-          const data = sfDoc.data();
-          const avail = data.available || [];
-          const claimed = data.claimed || {};
-          const assignments = data.assignments || {};
-
-          if (!avail.includes(chosenName) || claimed[chosenName]) {
-            throw new Error("Ese nombre ya fue tomado por otra persona.");
-          }
-
-          const target = assignments[chosenName];
-          if (!target) {
-            throw new Error("No se encontró asignación para este nombre.");
-          }
-
-          const nextAvail = avail.filter((n) => n !== chosenName);
-          const nextClaimed = { ...claimed, [chosenName]: true };
-
-          tx.update(roomRef, {
-            available: nextAvail,
-            claimed: nextClaimed
-          });
-
-          return target;
-        });
-
-        savePick(currentRoomId, chosenName, assignedTarget);
-        roomMsgEl.textContent = "";
-        isPicking = false;
-        renderRoom();
-      } catch (err) {
-        console.error(err);
-        isPicking = false;
-        roomMsgEl.textContent = err.message || "No se pudo tomar el no
+        roomB
