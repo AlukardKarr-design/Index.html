@@ -4,117 +4,351 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intercambio de Regalos</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; min-height: 100vh; }
-    .gift-box { transition: transform 0.25s ease; cursor: pointer; }
-    .gift-box:hover { transform: scale(1.06) rotate(-2deg); }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
+      color: var(--text);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-top: 10px;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+    }
+
+    .row-add {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row-add input {
+      flex: 1;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-add {
+      background: #0284c7;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      padding: 14px;
+      font-size: 1.03rem;
+      margin-top: 6px;
+    }
+
+    .btn-green {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      min-height: 36px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .chip button {
+      background: transparent;
+      color: #fca5a5;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .share-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .share-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .name-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 12px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .name-btn:hover:not(:disabled) {
+      border-color: #f87171;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .reveal-card {
+      background: linear-gradient(160deg, rgba(34, 197, 94, 0.15), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .target-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #4ade80;
+      margin: 10px 0 6px;
+    }
+
+    .budget-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #93c5fd;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .error {
+      color: #fca5a5;
+    }
+
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
-<body class="p-4 md:p-8">
-  <div class="max-w-2xl mx-auto space-y-6">
-    <header class="flex items-center justify-between bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
-      <div>
-        <h1 class="text-xl font-bold text-amber-400">🎁 Intercambio de Regalos</h1>
-        <p id="syncStatus" class="text-xs text-slate-400">Conectando con Firestore...</p>
-      </div>
-      <div id="roomBadge" class="hidden text-right">
-        <span class="text-xs text-slate-400 block">Sala</span>
-        <span id="roomCodeText" class="font-mono text-sm bg-slate-900 px-2 py-1 rounded text-emerald-400"></span>
-      </div>
-    </header>
+<body>
+  <div class="app">
+    <h1>🎁 Intercambio de Regalos</h1>
+    <p class="subtitle">Sorteo secreto en tiempo real • Un solo turno por participante</p>
 
-    <!-- Vista 1: Crear intercambio -->
-    <section id="createView" class="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-4">
-      <h2 class="text-lg font-semibold">Crear nuevo intercambio</h2>
-      <div>
-        <label class="block text-sm text-slate-300 mb-1">Título del intercambio</label>
-        <input id="eventTitle" type="text" placeholder="Ej. Intercambio Navideño" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-white" />
+    <!-- PANTALLA 1: CREAR SALA -->
+    <section id="createView">
+      <div class="field">
+        <label for="roomTitle">Nombre del intercambio</label>
+        <input id="roomTitle" type="text" placeholder="Ej. Intercambio Familiar 2026" />
       </div>
-      <div>
-        <label class="block text-sm text-slate-300 mb-1">Presupuesto opcional</label>
-        <input id="eventBudget" type="text" placeholder="Ej. $300 MXN" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-white" />
+
+      <div class="field">
+        <label for="budgetInput">Presupuesto sugerido (opcional)</label>
+        <input id="budgetInput" type="text" placeholder="Ej. $300 MXN" />
       </div>
-      <div>
-        <label class="block text-sm text-slate-300 mb-1">Participantes (uno por línea o separados por coma)</label>
-        <textarea id="participantsInput" rows="5" placeholder="Ana&#10;Luis&#10;Carlos&#10;Sofía" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-white"></textarea>
+
+      <div class="field">
+        <label for="participantInput">Agregar participante (mínimo 3)</label>
+        <div class="row-add">
+          <input id="participantInput" type="text" placeholder="Escribe un nombre..." />
+          <button id="addBtn" type="button" class="btn-add">+ Agregar</button>
+        </div>
+        <div id="chipsList" class="chips"></div>
       </div>
-      <button onclick="createRoom()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl transition">
-        Crear sorteo y generar link
+
+      <button id="createRoomBtn" type="button" class="btn-primary">
+        Crear sorteo y generar enlace
       </button>
+      <div id="createMsg" class="msg"></div>
     </section>
 
-    <!-- Vista 2: Sala activa -->
-    <section id="roomView" class="hidden bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4">
-        <div>
-          <h2 id="roomTitle" class="text-2xl font-bold text-white"></h2>
-          <p id="roomBudget" class="text-sm text-amber-300"></p>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="copyLink()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-3 py-2 rounded-xl text-sm">
-            Copiar Link
-          </button>
-          <button onclick="shareWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-semibold px-3 py-2 rounded-xl text-sm">
-            WhatsApp
-          </button>
+    <!-- PANTALLA 2: SALA ACTIVA -->
+    <section id="roomView" class="hidden">
+      <div class="share-box">
+        <div style="font-weight: 700; font-size: 1rem;">Comparte este enlace con los participantes:</div>
+        <input id="shareUrlInput" type="text" readonly style="margin-top: 8px;" />
+        <div class="share-actions">
+          <button id="copyLinkBtn" type="button" class="btn-secondary">Copiar enlace</button>
+          <a id="whatsappBtn" href="#" target="_blank" rel="noopener" style="text-decoration: none;">
+            <button type="button" class="btn-green" style="width: 100%;">WhatsApp</button>
+          </a>
         </div>
       </div>
 
-      <div id="myAssignmentBox" class="hidden bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4 flex items-center justify-between">
-        <div>
-          <p class="text-xs text-emerald-300">Tu turno registrado en este dispositivo</p>
-          <p id="myAssignmentText" class="font-semibold text-white"></p>
+      <h2 id="roomHeading" style="margin: 0 0 6px; font-size: 1.3rem;"></h2>
+      <div id="roomBudget" style="color: #fcd34d; font-size: 0.92rem; margin-bottom: 12px;"></div>
+
+      <!-- Vista cuando este dispositivo ya tomó su turno -->
+      <div id="myAssignmentBox" class="reveal-card hidden">
+        <div style="color: var(--muted); font-size: 0.92rem;">Tu turno quedó registrado en este dispositivo:</div>
+        <div style="margin-top: 8px; font-size: 1rem;">
+          Tú eres <strong id="myPickerName"></strong> y te toca regalarle a:
         </div>
-        <button onclick="showSavedModal()" class="bg-emerald-500 text-slate-950 font-semibold px-3 py-1.5 rounded-lg text-sm">
-          Ver a quién le regalo
+        <div id="myTargetName" class="target-name"></div>
+        <div id="myBudgetBadge" class="budget-pill hidden"></div>
+        <p style="color: var(--muted); font-size: 0.85rem; margin: 12px 0 0;">
+          Ya no puedes volver a elegir otro nombre en este turno.
+        </p>
+      </div>
+
+      <!-- Vista para elegir nombre -->
+      <div id="pickSection">
+        <p style="margin: 0; color: var(--muted); font-size: 0.94rem;">
+          Toca <strong>tu nombre</strong> para descubrir a quién le regalarás (solo podrás elegir una vez):
+        </p>
+        <div id="availableNamesGrid" class="names-grid"></div>
+      </div>
+
+      <div id="roomMsg" class="msg"></div>
+
+      <div class="status-bar">
+        <span id="remainingCount">Disponibles: 0</span>
+        <span id="claimedCount">Tomados: 0</span>
+      </div>
+
+      <div style="margin-top: 14px; text-align: center;">
+        <button id="newRoomBtn" type="button" class="btn-secondary" style="font-size: 0.85rem; padding: 8px 12px;">
+          Crear otro intercambio nuevo
         </button>
       </div>
-
-      <div>
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-slate-200">Toca tu nombre para sacar tu regalo</h3>
-          <span id="remainingCount" class="text-xs bg-slate-900 px-2.5 py-1 rounded-full text-slate-300"></span>
-        </div>
-        <div id="availableList" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-      </div>
-
-      <details class="bg-slate-900/70 border border-slate-700/80 rounded-xl p-4 text-sm">
-        <summary class="cursor-pointer font-medium text-slate-300">Opciones de organizador / dispositivo</summary>
-        <div class="mt-3 flex flex-wrap gap-2">
-          <button onclick="resetDevice()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-xs">
-            Liberar este dispositivo
-          </button>
-          <button onclick="goToNewRoom()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-xs">
-            Crear otro intercambio
-          </button>
-        </div>
-      </details>
     </section>
-  </div>
-
-  <!-- Modal de regalo -->
-  <div id="giftModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
-    <div class="bg-slate-800 border border-slate-600 rounded-2xl max-w-sm w-full p-6 text-center space-y-4">
-      <p id="modalGiver" class="text-sm text-amber-300 font-medium"></p>
-      <div id="closedGift" onclick="revealGift()" class="gift-box py-6">
-        <div class="text-6xl mb-2">🎁</div>
-        <p class="font-bold text-white">¡Toca la caja para abrir tu regalo!</p>
-      </div>
-      <div id="openedGift" class="hidden py-4 space-y-2">
-        <p class="text-xs uppercase tracking-wider text-slate-400">Te tocó regalarle a:</p>
-        <p id="targetName" class="text-3xl font-extrabold text-emerald-400"></p>
-      </div>
-      <button onclick="closeModal()" class="w-full bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-sm font-semibold">
-        Listo, ya lo anoté
-      </button>
-    </div>
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDgaqEL5RKEx_tVOx0z27hHZ9rFQmnC-6w",
@@ -128,207 +362,312 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    const createView = document.getElementById("createView");
+    const roomView = document.getElementById("roomView");
+    const roomTitleEl = document.getElementById("roomTitle");
+    const budgetInputEl = document.getElementById("budgetInput");
+    const participantInputEl = document.getElementById("participantInput");
+    const addBtn = document.getElementById("addBtn");
+    const chipsListEl = document.getElementById("chipsList");
+    const createRoomBtn = document.getElementById("createRoomBtn");
+    const createMsgEl = document.getElementById("createMsg");
+
+    const shareUrlInputEl = document.getElementById("shareUrlInput");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+    const roomHeadingEl = document.getElementById("roomHeading");
+    const roomBudgetEl = document.getElementById("roomBudget");
+    const availableNamesGridEl = document.getElementById("availableNamesGrid");
+    const pickSectionEl = document.getElementById("pickSection");
+    const myAssignmentBoxEl = document.getElementById("myAssignmentBox");
+    const myPickerNameEl = document.getElementById("myPickerName");
+    const myTargetNameEl = document.getElementById("myTargetName");
+    const myBudgetBadgeEl = document.getElementById("myBudgetBadge");
+    const roomMsgEl = document.getElementById("roomMsg");
+    const remainingCountEl = document.getElementById("remainingCount");
+    const claimedCountEl = document.getElementById("claimedCount");
+    const newRoomBtn = document.getElementById("newRoomBtn");
+
+    let participantsDraft = [];
     let currentRoomId = null;
     let currentRoomData = null;
-    let pendingTarget = null;
-    let unsubscribe = null;
+    let isPicking = false;
 
-    const statusEl = document.getElementById("syncStatus");
-
-    function getRoomIdFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      return params.get("sala");
+    function storageKey(roomId) {
+      return `intercambio_bloqueado_${roomId}`;
     }
 
-    function generateDerangement(names) {
-      const shuffled = [...names];
-      for (let attempt = 0; attempt < 200; attempt++) {
-        for (let i = shuffled.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-        }
-        if (shuffled.every((target, idx) => target !== names[idx])) {
-          const map = {};
-          names.forEach((giver, idx) => { map[giver] = shuffled[idx]; });
-          return map;
-        }
+    function getSavedPick(roomId) {
+      try {
+        const raw = localStorage.getItem(storageKey(roomId));
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
       }
-      const rotated = [...names.slice(1), names[0]];
-      const map = {};
-      names.forEach((giver, idx) => { map[giver] = rotated[idx]; });
-      return map;
     }
 
-    window.createRoom = async function () {
-      const title = document.getElementById("eventTitle").value.trim() || "Intercambio de Regalos";
-      const budget = document.getElementById("eventBudget").value.trim();
-      const raw = document.getElementById("participantsInput").value;
-      const names = [...new Set(raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean))];
+    function savePick(roomId, picker, target) {
+      try {
+        localStorage.setItem(storageKey(roomId), JSON.stringify({ picker, target }));
+      } catch {
+        // Ignorar si localStorage no está disponible
+      }
+    }
 
-      if (names.length < 3) {
-        alert("Agrega al menos 3 participantes distintos.");
+    function renderChips() {
+      chipsListEl.innerHTML = "";
+      participantsDraft.forEach((name, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+
+        const label = document.createElement("span");
+        label.textContent = name;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.textContent = "✕";
+        removeBtn.title = "Quitar";
+        removeBtn.addEventListener("click", () => {
+          participantsDraft.splice(idx, 1);
+          renderChips();
+        });
+
+        chip.appendChild(label);
+        chip.appendChild(removeBtn);
+        chipsListEl.appendChild(chip);
+      });
+    }
+
+    function addParticipantFromInput() {
+      const clean = participantInputEl.value.trim();
+      if (!clean) return;
+
+      const exists = participantsDraft.some(
+        (n) => n.toLowerCase() === clean.toLowerCase()
+      );
+      if (exists) {
+        createMsgEl.textContent = "Ese nombre ya está en la lista.";
+        createMsgEl.className = "msg error";
         return;
       }
 
-      const roomId = Math.random().toString(36).substring(2, 8);
-      const assignments = generateDerangement(names);
+      participantsDraft.push(clean);
+      participantInputEl.value = "";
+      createMsgEl.textContent = "";
+      createMsgEl.className = "msg";
+      renderChips();
+      participantInputEl.focus();
+    }
+
+    addBtn.addEventListener("click", addParticipantFromInput);
+    participantInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addParticipantFromInput();
+      }
+    });
+
+    function generateDerangement(names) {
+      const n = names.length;
+      if (n < 2) return null;
+
+      for (let attempt = 0; attempt < 250; attempt++) {
+        const pool = [...names];
+        const map = {};
+        let valid = true;
+
+        for (let i = 0; i < n; i++) {
+          const giver = names[i];
+          const candidates = pool.filter((candidate) => candidate !== giver);
+          if (candidates.length === 0) {
+            valid = false;
+            break;
+          }
+          const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+          map[giver] = chosen;
+          pool.splice(pool.indexOf(chosen), 1);
+        }
+
+        if (valid) return map;
+      }
+      return null;
+    }
+
+    createRoomBtn.addEventListener("click", async () => {
+      const title = roomTitleEl.value.trim() || "Intercambio de Regalos";
+      const budget = budgetInputEl.value.trim();
+
+      if (participantsDraft.length < 3) {
+        createMsgEl.textContent = "Agrega al menos 3 participantes con el botón + Agregar.";
+        createMsgEl.className = "msg error";
+        return;
+      }
+
+      const assignments = generateDerangement(participantsDraft);
+      if (!assignments) {
+        createMsgEl.textContent = "No se pudo armar el sorteo. Intenta de nuevo.";
+        createMsgEl.className = "msg error";
+        return;
+      }
+
+      createRoomBtn.disabled = true;
+      createMsgEl.textContent = "Creando sorteo...";
+      createMsgEl.className = "msg";
+
+      const roomId = "sala-" + Math.random().toString(36).substring(2, 9);
 
       try {
         await setDoc(doc(db, "rooms", roomId), {
           title,
           budget,
-          participants: names,
+          participants: [...participantsDraft],
+          available: [...participantsDraft],
           assignments,
           claimed: {}
         });
+
         const url = new URL(window.location.href);
         url.searchParams.set("sala", roomId);
-        window.history.replaceState({}, "", url.toString());
-        loadRoom(roomId);
+        window.history.pushState({}, "", url.toString());
+
+        openRoom(roomId);
       } catch (err) {
         console.error(err);
-        alert("No se pudo guardar en Firestore. Revisa que Firestore esté creado en modo de prueba.");
+        createMsgEl.textContent = "Error al guardar en Firestore. Revisa las reglas de prueba en Firebase.";
+        createMsgEl.className = "msg error";
+        createRoomBtn.disabled = false;
       }
-    };
+    });
 
-    function loadRoom(roomId) {
+    function openRoom(roomId) {
       currentRoomId = roomId;
-      document.getElementById("createView").classList.add("hidden");
-      document.getElementById("roomView").classList.remove("hidden");
-      document.getElementById("roomBadge").classList.remove("hidden");
-      document.getElementById("roomCodeText").textContent = roomId;
+      createView.classList.add("hidden");
+      roomView.classList.remove("hidden");
 
-      if (unsubscribe) unsubscribe();
-      unsubscribe = onSnapshot(doc(db, "rooms", roomId), (snap) => {
+      const shareUrl = window.location.href;
+      shareUrlInputEl.value = shareUrl;
+
+      const waText = encodeURIComponent(
+        `¡Hola! Entra a este enlace para tomar tu turno en el intercambio de regalos: ${shareUrl}`
+      );
+      whatsappBtn.href = `https://wa.me/?text=${waText}`;
+
+      const roomRef = doc(db, "rooms", roomId);
+      onSnapshot(roomRef, (snap) => {
         if (!snap.exists()) {
-          statusEl.textContent = "Sala no encontrada";
+          roomMsgEl.textContent = "Esta sala no existe o fue eliminada.";
+          roomMsgEl.className = "msg error";
           return;
         }
-        statusEl.textContent = "Sincronizado en tiempo real";
         currentRoomData = snap.data();
         renderRoom();
-      }, () => {
-        statusEl.textContent = "Error de conexión con Firestore";
       });
     }
 
     function renderRoom() {
       if (!currentRoomData) return;
-      document.getElementById("roomTitle").textContent = currentRoomData.title;
-      document.getElementById("roomBudget").textContent = currentRoomData.budget ? `Presupuesto: ${currentRoomData.budget}` : "";
 
-      const claimed = currentRoomData.claimed || {};
-      const available = currentRoomData.participants.filter(p => !claimed[p]);
-      document.getElementById("remainingCount").textContent = `${available.length} disponibles`;
-
-      const listEl = document.getElementById("availableList");
-      listEl.innerHTML = "";
-
-      const savedGiver = localStorage.getItem(`intercambio_giver_${currentRoomId}`);
-      const savedTarget = localStorage.getItem(`intercambio_target_${currentRoomId}`);
-      const assignmentBox = document.getElementById("myAssignmentBox");
-
-      if (savedGiver && savedTarget) {
-        assignmentBox.classList.remove("hidden");
-        document.getElementById("myAssignmentText").textContent = `${savedGiver} → ${savedTarget}`;
+      roomHeadingEl.textContent = currentRoomData.title || "Intercambio de Regalos";
+      if (currentRoomData.budget) {
+        roomBudgetEl.textContent = `Presupuesto sugerido: ${currentRoomData.budget}`;
+        myBudgetBadgeEl.textContent = `Presupuesto: ${currentRoomData.budget}`;
+        myBudgetBadgeEl.classList.remove("hidden");
       } else {
-        assignmentBox.classList.add("hidden");
+        roomBudgetEl.textContent = "";
+        myBudgetBadgeEl.classList.add("hidden");
       }
 
+      const available = currentRoomData.available || [];
+      const total = (currentRoomData.participants || []).length;
+      const claimedCount = total - available.length;
+
+      remainingCountEl.textContent = `Disponibles: ${available.length}`;
+      claimedCountEl.textContent = `Tomados: ${claimedCount}`;
+
+      const savedPick = getSavedPick(currentRoomId);
+      const claimedMap = currentRoomData.claimed || {};
+
+      // Bloqueo estricto: si este dispositivo ya eligió su nombre, ya no puede volver a elegir
+      if (savedPick && savedPick.picker && savedPick.target) {
+        pickSectionEl.classList.add("hidden");
+        myAssignmentBoxEl.classList.remove("hidden");
+        myPickerNameEl.textContent = savedPick.picker;
+        myTargetNameEl.textContent = savedPick.target;
+        return;
+      }
+
+      pickSectionEl.classList.remove("hidden");
+      myAssignmentBoxEl.classList.add("hidden");
+      availableNamesGridEl.innerHTML = "";
+
       if (available.length === 0) {
-        listEl.innerHTML = `<p class="col-span-full text-center text-slate-400 py-4">¡Todos los participantes ya sacaron su nombre!</p>`;
+        roomMsgEl.textContent = "Todos los participantes ya tomaron su turno.";
+        roomMsgEl.className = "msg";
         return;
       }
 
       available.forEach((name) => {
         const btn = document.createElement("button");
-        btn.className = "bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 font-semibold py-3 px-4 rounded-xl transition text-center";
+        btn.type = "button";
+        btn.className = "name-btn";
         btn.textContent = name;
-        btn.onclick = () => claimName(name);
-        listEl.appendChild(btn);
+        btn.disabled = isPicking || Boolean(claimedMap[name]);
+        btn.addEventListener("click", () => handlePickName(name));
+        availableNamesGridEl.appendChild(btn);
       });
     }
 
-    async function claimName(name) {
-      if (!confirm(`¿Eres ${name}? Al abrir tu regalo tu nombre desaparecerá de la lista para los demás.`)) return;
+    async function handlePickName(chosenName) {
+      if (isPicking || !currentRoomId) return;
 
-      const snap = await getDoc(doc(db, "rooms", currentRoomId));
-      if (!snap.exists()) return;
-      const data = snap.data();
-      if (data.claimed && data.claimed[name]) {
-        alert("Este nombre ya fue tomado por alguien más.");
+      // Bloqueo extra si ya existe un turno guardado en este dispositivo
+      if (getSavedPick(currentRoomId)) {
+        renderRoom();
         return;
       }
 
-      const target = data.assignments[name];
-      await updateDoc(doc(db, "rooms", currentRoomId), {
-        [`claimed.${name}`]: true
-      });
+      isPicking = true;
+      roomMsgEl.textContent = "Registrando tu turno...";
+      roomMsgEl.className = "msg";
 
-      localStorage.setItem(`intercambio_giver_${currentRoomId}`, name);
-      localStorage.setItem(`intercambio_target_${currentRoomId}`, target);
+      const roomRef = doc(db, "rooms", currentRoomId);
 
-      pendingTarget = target;
-      document.getElementById("modalGiver").textContent = `Turno de ${name}`;
-      document.getElementById("closedGift").classList.remove("hidden");
-      document.getElementById("openedGift").classList.add("hidden");
-      document.getElementById("giftModal").classList.remove("hidden");
-    }
+      try {
+        const assignedTarget = await runTransaction(db, async (tx) => {
+          const sfDoc = await tx.get(roomRef);
+          if (!sfDoc.exists()) {
+            throw new Error("La sala no existe.");
+          }
+          const data = sfDoc.data();
+          const avail = data.available || [];
+          const claimed = data.claimed || {};
+          const assignments = data.assignments || {};
 
-    window.revealGift = function () {
-      document.getElementById("closedGift").classList.add("hidden");
-      document.getElementById("targetName").textContent = pendingTarget;
-      document.getElementById("openedGift").classList.remove("hidden");
-      if (typeof confetti === "function") {
-        confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
-      }
-    };
+          if (!avail.includes(chosenName) || claimed[chosenName]) {
+            throw new Error("Ese nombre ya fue tomado por otra persona.");
+          }
 
-    window.showSavedModal = function () {
-      const savedGiver = localStorage.getItem(`intercambio_giver_${currentRoomId}`);
-      const savedTarget = localStorage.getItem(`intercambio_target_${currentRoomId}`);
-      if (!savedTarget) return;
-      pendingTarget = savedTarget;
-      document.getElementById("modalGiver").textContent = `Recordatorio para ${savedGiver}`;
-      document.getElementById("closedGift").classList.add("hidden");
-      document.getElementById("targetName").textContent = savedTarget;
-      document.getElementById("openedGift").classList.remove("hidden");
-      document.getElementById("giftModal").classList.remove("hidden");
-    };
+          const target = assignments[chosenName];
+          if (!target) {
+            throw new Error("No se encontró asignación para este nombre.");
+          }
 
-    window.closeModal = function () {
-      document.getElementById("giftModal").classList.add("hidden");
-    };
+          const nextAvail = avail.filter((n) => n !== chosenName);
+          const nextClaimed = { ...claimed, [chosenName]: true };
 
-    window.copyLink = function () {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        alert("Enlace copiado al portapapeles.");
-      });
-    };
+          tx.update(roomRef, {
+            available: nextAvail,
+            claimed: nextClaimed
+          });
 
-    window.shareWhatsApp = function () {
-      const text = encodeURIComponent(`¡Entra a sacar tu nombre del intercambio (${currentRoomData?.title || "Regalos"})! ${window.location.href}`);
-      window.open(`https://wa.me/?text=${text}`, "_blank");
-    };
+          return target;
+        });
 
-    window.resetDevice = function () {
-      localStorage.removeItem(`intercambio_giver_${currentRoomId}`);
-      localStorage.removeItem(`intercambio_target_${currentRoomId}`);
-      renderRoom();
-    };
-
-    window.goToNewRoom = function () {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("sala");
-      window.location.href = url.toString();
-    };
-
-    const initialRoom = getRoomIdFromUrl();
-    if (initialRoom) {
-      loadRoom(initialRoom);
-    } else {
-      statusEl.textContent = "Listo para crear sala";
-    }
-  </script>
-</body>
-</html>
+        savePick(currentRoomId, chosenName, assignedTarget);
+        roomMsgEl.textContent = "";
+        isPicking = false;
+        renderRoom();
+      } catch (err) {
+        console.error(err);
+        isPicking = false;
+        roomMsgEl.textContent = err.message || "No se pudo tomar el no
