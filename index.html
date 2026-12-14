@@ -1,409 +1,1259 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Intercambio de Regalos Navideño</title>
-  <style>
-    :root {
-      --bg: #071626;
-      --card: rgba(16, 36, 56, 0.92);
-      --card-2: rgba(7, 20, 34, 0.92);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #dc2626;
-      --accent-2: #16a34a;
-      --gold: #fbbf24;
-      --border: rgba(255, 255, 255, 0.16);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Secreto Interactivo 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #14532d 0%, #0f172a 45%, #020617 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 70px;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at top, rgba(22, 101, 52, 0.45) 0%, rgba(15, 23, 42, 0.92) 55%, var(--bg) 100%);
-      color: var(--text);
-      padding: 18px 18px 95px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      position: relative;
-      overflow-x: hidden;
-    }
+        /* Animaciones festivas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
 
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
+        @keyframes shakeGift {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-12deg) scale(1.08); }
+            30% { transform: rotate(12deg) scale(1.1); }
+            45% { transform: rotate(-10deg) scale(1.12); }
+            60% { transform: rotate(10deg) scale(1.1); }
+            75% { transform: rotate(-5deg) scale(1.05); }
+        }
+        .animate-shake-gift {
+            animation: shakeGift 0.9s cubic-bezier(.36,.07,.19,.97) both;
+        }
 
-    .snowflake {
-      position: fixed;
-      top: -10%;
-      color: #ffffff;
-      user-select: none;
-      pointer-events: none;
-      z-index: 1;
-      text-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
-      animation-name: snowfall;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
+        @keyframes popReveal {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-reveal {
+            animation: popReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
 
-    @keyframes snowfall {
-      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
-      50% { transform: translate3d(18px, 50vh, 0) rotate(180deg); }
-      100% { transform: translate3d(-14px, 110vh, 0) rotate(360deg); }
-    }
+        /* Efecto cristal */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+        }
 
-    .pine-forest {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: -4px;
-      height: 76px;
-      pointer-events: none;
-      z-index: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 0 6px;
-      opacity: 0.9;
-    }
+        .gold-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+        }
+        .festive-red-gradient {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+        .emerald-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+        }
 
-    .pine {
-      font-size: 2.35rem;
-      line-height: 1;
-      filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.55));
-      transform-origin: bottom center;
-      animation: gentleBreeze 4.5s ease-in-out infinite;
-    }
+        /* Nieve cayendo */
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: rgba(255, 255, 255, 0.55);
+            user-select: none;
+            pointer-events: none;
+            z-index: 2;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(108vh) rotate(360deg); }
+        }
 
-    .pine:nth-child(even) {
-      font-size: 2.85rem;
-      animation-delay: -1.8s;
-    }
-
-    @keyframes gentleBreeze {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.8deg); }
-    }
-
-    .app {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 560px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid #ef4444;
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
-      margin-top: 8px;
-      margin-bottom: 24px;
-      backdrop-filter: blur(8px);
-    }
-
-    .pine-banner {
-      text-align: center;
-      font-size: 1.25rem;
-      letter-spacing: 6px;
-      margin-bottom: 4px;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.55rem;
-      text-align: center;
-      color: #fff;
-    }
-
-    .subtitle {
-      margin: 0 0 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .field { margin-bottom: 14px; }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-    }
-
-    input:focus { border-color: #4ade80; }
-
-    .row-add {
-      display: flex;
-      gap: 10px;
-    }
-
-    .row-add input { flex: 1; }
-
-    button {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-add {
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      color: #fff;
-      padding: 14px;
-      font-size: 1.03rem;
-      margin-top: 6px;
-    }
-
-    .btn-green { background: #16a34a; color: #fff; }
-    .btn-secondary { background: #334155; color: #f8fafc; }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      min-height: 36px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card-2);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-    }
-
-    .chip button {
-      background: transparent;
-      color: #fca5a5;
-      padding: 0 2px;
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .share-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 18px;
-    }
-
-    .share-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .names-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .name-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 14px 12px;
-      border-radius: 14px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .name-btn:hover:not(:disabled) {
-      border-color: #4ade80;
-      background: rgba(22, 163, 74, 0.16);
-    }
-
-    .reveal-card {
-      background: linear-gradient(160deg, rgba(34, 197, 94, 0.18), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(74, 222, 128, 0.5);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      margin-top: 14px;
-    }
-
-    .target-name {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #4ade80;
-      margin: 10px 0 6px;
-    }
-
-    .budget-pill {
-      display: inline-block;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: var(--gold);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      margin-top: 8px;
-    }
-
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: #93c5fd;
-      min-height: 22px;
-      text-align: center;
-      word-break: break-word;
-    }
-
-    .error { color: #fca5a5; }
-    .hidden { display: none; }
-  </style>
+        /* Pinos navideños inferiores */
+        .pine-footer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: -4px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            font-size: 2.2rem;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.85;
+            filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.5));
+        }
+        .pine-footer span:nth-child(even) {
+            font-size: 2.75rem;
+        }
+    </style>
 </head>
-<body>
-  <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+<body class="relative antialiased selection:bg-amber-500 selection:text-slate-900">
 
-  <div class="pine-forest" aria-hidden="true">
-    <span class="pine">🎄</span>
-    <span class="pine">🌲</span>
-    <span class="pine">🎄</span>
-    <span class="pine">🌲</span>
-    <span class="pine">🎄</span>
-    <span class="pine">🌲</span>
-    <span class="pine">🎄</span>
-    <span class="pine">🌲</span>
-    <span class="pine">🎄</span>
-  </div>
+    <!-- Contenedor de nieve decorativa -->
+    <div id="snow-container" aria-hidden="true"></div>
 
-  <div class="app">
-    <div class="pine-banner" aria-hidden="true">🌲 ❄️ 🎄 ❄️ 🌲</div>
-    <h1>🎁 Intercambio de Regalos</h1>
-    <p class="subtitle">Sorteo navideño en tiempo real • Un solo turno por participante</p>
+    <!-- Franja de pinos navideños -->
+    <div class="pine-footer" aria-hidden="true">
+        <span>🎄</span>
+        <span>🌲</span>
+        <span>🎄</span>
+        <span>🌲</span>
+        <span>🎄</span>
+        <span>🌲</span>
+        <span>🎄</span>
+        <span>🌲</span>
+        <span>🎄</span>
+    </div>
 
-    <section id="createView">
-      <div class="field">
-        <label for="roomTitle">Nombre del intercambio</label>
-        <input id="roomTitle" type="text" placeholder="Ej. Intercambio Navideño 2026" />
-      </div>
-
-      <div class="field">
-        <label for="budgetInput">Presupuesto sugerido (opcional)</label>
-        <input id="budgetInput" type="text" placeholder="Ej. $300 MXN" />
-      </div>
-
-      <div class="field">
-        <label for="participantInput">Agregar participante (mínimo 3)</label>
-        <div class="row-add">
-          <input id="participantInput" type="text" placeholder="Escribe un nombre..." autocomplete="off" />
-          <button id="addBtn" type="button" class="btn-add">+ Agregar</button>
+    <!-- Barra superior / Header -->
+    <header class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+            <div class="w-11 h-11 rounded-2xl festive-red-gradient flex items-center justify-center shadow-lg shadow-red-900/40 border border-red-400/30">
+                <i data-lucide="gift" class="w-6 h-6 text-amber-200"></i>
+            </div>
+            <div>
+                <span class="font-display font-extrabold text-lg tracking-tight text-white block leading-none">🌲 Amigo Secreto</span>
+                <span class="text-xs text-amber-400 font-medium tracking-wider uppercase">Sorteo en Vivo</span>
+            </div>
         </div>
-        <div id="chipsList" class="chips"></div>
-      </div>
 
-      <button id="createRoomBtn" type="button" class="btn-primary">
-        🎄 Crear sorteo y generar enlace
-      </button>
-      <div id="createMsg" class="msg">Estado: listo para crear</div>
-    </section>
-
-    <section id="roomView" class="hidden">
-      <div class="share-box">
-        <div style="font-weight: 700; font-size: 1rem;">Comparte este enlace con los participantes:</div>
-        <input id="shareUrlInput" type="text" readonly style="margin-top: 8px;" />
-        <div class="share-actions">
-          <button id="copyLinkBtn" type="button" class="btn-secondary">Copiar enlace</button>
-          <a id="whatsappBtn" href="#" target="_blank" rel="noopener" style="text-decoration: none;">
-            <button type="button" class="btn-green" style="width: 100%;">WhatsApp</button>
-          </a>
+        <div class="flex items-center gap-2">
+            <button id="btn-nav-create" onclick="switchView('create')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i>
+                <span>Crear Nuevo</span>
+            </button>
+            <button id="btn-nav-join" onclick="openJoinModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+                <i data-lucide="hash" class="w-4 h-4 text-emerald-400"></i>
+                <span>Entrar con Código</span>
+            </button>
         </div>
-      </div>
+    </header>
 
-      <h2 id="roomHeading" style="margin: 0 0 6px; font-size: 1.3rem;"></h2>
-      <div id="roomBudget" style="color: var(--gold); font-size: 0.92rem; margin-bottom: 12px;"></div>
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 pb-16 pt-2">
 
-      <div id="myAssignmentBox" class="reveal-card hidden">
-        <div style="color: var(--muted); font-size: 0.92rem;">Tu turno quedó registrado en este dispositivo:</div>
-        <div style="margin-top: 8px; font-size: 1rem;">
-          Tú eres <strong id="myPickerName"></strong> y te toca regalarle a:
+        <!-- Banner de Notificación (Toast) -->
+        <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300 max-w-sm w-[92%]">
+            <div class="bg-slate-900/95 border border-amber-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+                <i id="toast-icon" data-lucide="sparkles" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                <p id="toast-message" class="text-sm font-medium"></p>
+            </div>
         </div>
-        <div id="myTargetName" class="target-name"></div>
-        <div id="myBudgetBadge" class="budget-pill hidden"></div>
-        <p style="color: var(--muted); font-size: 0.85rem; margin: 12px 0 0;">
-          Ya no puedes volver a elegir otro nombre en este turno.
-        </p>
-      </div>
 
-      <div id="pickSection">
-        <p style="margin: 0; color: var(--muted); font-size: 0.94rem;">
-          Toca <strong>tu nombre</strong> para descubrir a quién le regalarás (solo podrás elegir una vez):
-        </p>
-        <div id="availableNamesGrid" class="names-grid"></div>
-      </div>
+        <!-- Estado de Carga Inicial -->
+        <div id="view-loading" class="glass-card rounded-3xl p-10 text-center my-8">
+            <div class="w-16 h-16 rounded-2xl festive-red-gradient mx-auto flex items-center justify-center animate-bounce mb-4 shadow-lg">
+                <i data-lucide="gift" class="w-8 h-8 text-white"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-1">Preparando los papelitos...</h2>
+            <p class="text-slate-400 text-sm">Conectando con la sala en tiempo real</p>
+        </div>
 
-      <div id="roomMsg" class="msg"></div>
+        <!-- ========================================== -->
+        <!-- VISTA 1: CREAR SORTEO (ADMINISTRADOR)       -->
+        <!-- ========================================== -->
+        <section id="view-create" class="hidden space-y-6">
+            <div class="text-center space-y-2 py-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 100% Aleatorio y Sin Repeticiones
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Organiza tu <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-red-400">Intercambio</span>
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto">
+                    Agrega a los participantes, genera el link mágico y compártelo por WhatsApp. Cada persona elegirá su nombre y descubrirá a quién le regala.
+                </p>
+            </div>
 
-      <div class="status-bar">
-        <span id="remainingCount">Disponibles: 0</span>
-        <span id="claimedCount">Tomados: 0</span>
-      </div>
+            <div class="glass-card rounded-3xl p-5 sm:p-8 space-y-6">
+                <!-- Paso 1: Detalles -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 text-amber-400 font-bold text-sm uppercase tracking-wider">
+                        <span class="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center text-xs">1</span>
+                        Detalles del Evento
+                    </div>
 
-      <div style="margin-top: 14px; text-align: center;">
-        <button id="newRoomBtn" type="button" class="btn-secondary" style="font-size: 0.85rem; padding: 8px 12px;">
-          Crear otro intercambio nuevo
-        </button>
-      </div>
-    </section>
-  </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre del Intercambio *</label>
+                            <input type="text" id="input-title" placeholder="Ej. Intercambio Navideño Familia 2026"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Presupuesto o Reglas (Opcional)</label>
+                            <input type="text" id="input-budget" placeholder="Ej. $500 MXN - Regalo sorpresa"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                    </div>
+                </div>
 
-  <script>
-    window.addEventListener("error", (ev) => {
-      const el
+                <hr class="border-slate-700/60">
+
+                <!-- Paso 2: Participantes -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-amber-400 font-bold text-sm uppercase tracking-wider">
+                            <span class="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center text-xs">2</span>
+                            Participantes (<span id="participant-count-badge">0</span>)
+                        </div>
+                        <button type="button" onclick="toggleBulkPaste()" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2">
+                            Pegar lista rápida
+                        </button>
+                    </div>
+
+                    <!-- Caja de pegado masivo (oculta por defecto) -->
+                    <div id="bulk-paste-box" class="hidden bg-slate-900/90 p-4 rounded-2xl border border-emerald-500/30 space-y-3">
+                        <label class="block text-xs text-slate-300">Pega los nombres separados por línea o por comas:</label>
+                        <textarea id="textarea-bulk" rows="3" placeholder="Ana
+Carlos
+Sofía
+Luis"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"></textarea>
+                        <div class="flex justify-end gap-2">
+                            <button type="button" onclick="toggleBulkPaste()" class="px-3 py-1.5 rounded-lg text-xs text-slate-400 hover:text-white">Cancelar</button>
+                            <button type="button" onclick="processBulkPaste()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">Agregar Todos</button>
+                        </div>
+                    </div>
+
+                    <!-- Input individual -->
+                    <form onsubmit="addParticipantFromInput(event)" class="flex gap-2">
+                        <input type="text" id="input-participant" placeholder="Escribe un nombre (ej. María Pérez)"
+                            class="flex-1 px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                        <button type="submit" class="px-5 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold transition flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>
+                            <span class="hidden sm:inline">Agregar</span>
+                        </button>
+                    </form>
+
+                    <!-- Lista visual de chips de participantes -->
+                    <div id="create-participants-list" class="flex flex-wrap gap-2 min-h-[52px] p-3 rounded-2xl bg-slate-950/50 border border-slate-800/80">
+                        <p id="empty-list-hint" class="text-xs text-slate-500 w-full text-center py-2">
+                            Agrega al menos 3 participantes para iniciar el sorteo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botón Generar -->
+                <div class="pt-2">
+                    <button id="btn-create-room" onclick="createExchangeRoom()" class="w-full py-4 px-6 rounded-2xl festive-red-gradient hover:brightness-110 active:scale-[0.99] text-white font-display font-extrabold text-base sm:text-lg shadow-xl shadow-red-950/60 border border-red-400/30 transition flex items-center justify-center gap-2.5">
+                        <i data-lucide="wand-2" class="w-5 h-5 text-amber-200"></i>
+                        <span>Crear Sorteo y Generar Link</span>
+                    </button>
+                    <p class="text-[11px] text-slate-400 text-center mt-2.5">
+                        El sistema garantiza matemáticamente que nadie se toque a sí mismo y nadie quede repetido.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VISTA 2: SALA DEL INTERCAMBIO (PARTICIPANTE)-->
+        <!-- ========================================== -->
+        <section id="view-room" class="hidden space-y-6">
+
+            <!-- Tarjeta Cabecera de la Sala -->
+            <div class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 opacity-10 pointer-events-none">
+                    <i data-lucide="gift" class="w-36 h-36 text-amber-300"></i>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                Sala: <span id="room-code-display" class="font-mono tracking-wider">---</span>
+                            </span>
+                            <span id="room-budget-badge" class="hidden px-2.5 py-0.5 rounded-md text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            </span>
+                        </div>
+                        <h1 id="room-title-display" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            Cargando intercambio...
+                        </h1>
+                    </div>
+
+                    <!-- Botones de compartir -->
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button onclick="copyShareLink()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold border border-slate-600 transition flex items-center gap-2">
+                            <i data-lucide="link" class="w-4 h-4 text-amber-400"></i>
+                            <span>Copiar Link</span>
+                        </button>
+                        <button onclick="shareWhatsApp()" class="px-4 py-2.5 rounded-xl emerald-gradient hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-950/50 transition flex items-center gap-2">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            <span>WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Caja visible con el Link y Código generado -->
+                <div class="mt-4 p-3 rounded-2xl bg-slate-950/70 border border-slate-700/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 relative z-10">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block mb-0.5">Enlace directo para compartir:</span>
+                        <input type="text" id="share-url-input" readonly onclick="this.select()"
+                            class="w-full bg-transparent text-xs sm:text-sm text-amber-300 font-mono focus:outline-none truncate">
+                    </div>
+                    <button onclick="copyShareLink()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-bold shrink-0 transition">
+                        Copiar
+                    </button>
+                </div>
+
+                <!-- Barra de progreso en vivo -->
+                <div class="mt-6 pt-4 border-t border-slate-700/60">
+                    <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                        <span class="text-slate-300 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            Progreso en vivo
+                        </span>
+                        <span id="progress-text" class="text-amber-300">0 de 0 han sacado su papelito</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-slate-800">
+                        <div id="progress-bar" class="h-full gold-gradient rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner "Ya sacaste tu papelito en este dispositivo" -->
+            <div id="saved-result-banner" class="hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-amber-400/50 bg-gradient-to-br from-amber-500/10 via-slate-900/80 to-red-500/10">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-2xl gold-gradient flex items-center justify-center shrink-0 text-slate-950 shadow-lg">
+                            <i data-lucide="ticket" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Tu boleto guardado</p>
+                            <p class="text-sm text-slate-200">
+                                Hola <strong id="saved-giver-name" class="text-white"></strong>, ya elegiste tu papelito secreto.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="reopenSavedReveal()" class="w-full sm:w-auto px-5 py-3 rounded-xl gold-gradient hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span>Ver a quién le regalo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paso de Selección: Participantes Disponibles -->
+            <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+                <div class="space-y-1">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="users" class="w-5 h-5 text-amber-400"></i>
+                        <span>¿Quién eres? Toca tu nombre</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        Los nombres desaparecen automáticamente en cuanto cada persona saca su papelito.
+                    </p>
+                </div>
+
+                <!-- Grid de nombres disponibles -->
+                <div id="available-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Se llena dinámicamente -->
+                </div>
+
+                <!-- Mensaje cuando todos terminaron -->
+                <div id="all-done-box" class="hidden text-center py-8 px-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 space-y-2">
+                    <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="party-popper" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">¡Todos los papelitos han sido tomados!</h3>
+                    <p class="text-sm text-slate-300 max-w-md mx-auto">
+                        El sorteo está completo. ¡Que comience la búsqueda del regalo perfecto!
+                    </p>
+                </div>
+
+                <!-- Lista de los que ya participaron (sin revelar parejas) -->
+                <div id="claimed-section" class="hidden pt-4 border-t border-slate-700/60 space-y-2.5">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Ya sacaron su nombre (ocultos para evitar duplicados):</span>
+                    </p>
+                    <div id="claimed-list" class="flex flex-wrap gap-2">
+                        <!-- Chips deshabilitados -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: CONFIRMAR IDENTIDAD               -->
+    <!-- ========================================== -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-7 border border-amber-500/30 space-y-5 animate-pop-reveal">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mx-auto text-amber-400">
+                <i data-lucide="shield-alert" class="w-7 h-7"></i>
+            </div>
+
+            <div class="text-center space-y-2">
+                <h3 class="text-xl font-extrabold text-white">
+                    ¿Eres <span id="confirm-person-name" class="text-amber-400 underline decoration-amber-500/50">---</span>?
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Asegúrate de que <strong>nadie más esté mirando tu pantalla</strong>. Al confirmar, tu nombre desaparecerá de la lista para los demás.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <button onclick="closeConfirmModal()" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+                    Cancelar, no soy yo
+                </button>
+                <button id="btn-confirm-draw" onclick="confirmAndReveal()" class="flex-1 py-3 px-4 rounded-xl festive-red-gradient hover:brightness-110 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                    <i data-lucide="gift" class="w-4 h-4"></i>
+                    <span>Sí, abrir mi regalo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: ANIMACIÓN Y REVELACIÓN SECRETA    -->
+    <!-- ========================================== -->
+    <div id="modal-reveal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border-2 border-amber-400/40 text-center space-y-6 relative overflow-hidden">
+
+            <!-- Fase A: Caja de Regalo interactiva -->
+            <div id="reveal-stage-box" class="space-y-5 py-4">
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-400">
+                    Papelito de <span id="reveal-giver-title">---</span>
+                </p>
+                <div id="gift-box-trigger" onclick="triggerGiftOpenAnimation()" class="w-32 h-32 mx-auto rounded-3xl festive-red-gradient flex items-center justify-center shadow-2xl shadow-red-600/40 border-2 border-amber-300/60 cursor-pointer animate-float select-none">
+                    <i data-lucide="gift" class="w-16 h-16 text-amber-200"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-xl font-extrabold text-white">¡Toca el regalo para abrirlo!</h3>
+                    <p class="text-xs text-slate-400">Descubrirás en secreto a quién te tocó</p>
+                </div>
+            </div>
+
+            <!-- Fase B: Resultado Revelado -->
+            <div id="reveal-stage-result" class="hidden space-y-5 py-2 animate-pop-reveal">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> ¡Te tocó regalarle a!
+                </div>
+
+                <div class="py-6 px-4 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-400/40 shadow-inner">
+                    <p class="text-xs text-slate-400 mb-1">Tu amigo secreto es:</p>
+                    <h2 id="revealed-receiver-name" class="text-3xl sm:text-4xl font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 break-words">
+                        ---
+                    </h2>
+                </div>
+
+                <div id="reveal-budget-reminder" class="hidden text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
+                </div>
+
+                <p class="text-xs text-slate-400">
+                    Guarda captura de pantalla por si acaso. También quedó guardado en este navegador.
+                </p>
+
+                <button onclick="closeRevealModal()" class="w-full py-3.5 px-6 rounded-xl gold-gradient hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                    ¡Listo, entendido!
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 3: ENTRAR CON CÓDIGO DE SALA         -->
+    <!-- ========================================== -->
+    <div id="modal-join" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 border border-slate-700 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">Entrar a un Intercambio</h3>
+                <button onclick="closeJoinModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">Ingresa el código de 6 letras que te compartieron:</p>
+            <form onsubmit="submitJoinRoom(event)" class="space-y-3">
+                <input type="text" id="input-join-code" maxlength="8" placeholder="Ej. NAV202"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-center font-mono text-xl uppercase tracking-widest text-amber-400 focus:outline-none focus:border-amber-400">
+                <button type="submit" class="w-full py-3 rounded-xl emerald-gradient hover:brightness-110 text-white font-bold text-sm transition">
+                    Ir al Sorteo
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA DE FIREBASE Y APLICACIÓN            -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const defaultFirebaseConfig = {
+            apiKey: "AIzaSyDgaqEL5RKEx_tVOx0z27hHZ9rFQmnC-6w",
+            authDomain: "intercambio-regalos-705f1.firebaseapp.com",
+            projectId: "intercambio-regalos-705f1",
+            storageBucket: "intercambio-regalos-705f1.firebasestorage.app",
+            messagingSenderId: "893793784102",
+            appId: "1:893793784102:web:d70422e44960e54dc731e7"
+        };
+
+        const hasFirebaseConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+        let app = null, auth = null, db = null, useLocalFallback = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'amigo-secreto-2026';
+
+        try {
+            const firebaseConfig = hasFirebaseConfig ? JSON.parse(__firebase_config) : defaultFirebaseConfig;
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        } catch (e) {
+            console.warn("Firebase no disponible, activando modo local:", e);
+            useLocalFallback = true;
+        }
+
+        // Estado global de la aplicación
+        let currentUser = null;
+        let currentRoomId = null;
+        let currentRoomData = null;
+        let unsubscribeRoom = null;
+        let draftParticipants = [];
+        let selectedCandidateName = null;
+        let activeRevealData = null;
+
+        // Inicializar iconos Lucide y copos de nieve
+        lucide.createIcons();
+        createSnowflakes();
+
+        async function initApp() {
+            if (!useLocalFallback && auth) {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    }
+                } catch (err) {
+                    console.warn("Continuando sin sesión anónima si Firestore está abierto:", err);
+                    currentUser = { uid: 'guest-user' };
+                }
+            } else {
+                currentUser = { uid: 'local-user' };
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+            const roomParam = params.get('sala') || hashParams.get('sala');
+
+            if (roomParam) {
+                await joinRoomById(roomParam.trim().toUpperCase());
+            } else {
+                switchView('create');
+            }
+        }
+
+        function getLocalRoomsDB() {
+            try {
+                return JSON.parse(localStorage.getItem('secret_santa_rooms_db') || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveLocalRoomsDB(dbObj) {
+            try {
+                localStorage.setItem('secret_santa_rooms_db', JSON.stringify(dbObj));
+            } catch (e) {}
+        }
+
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            const symbols = ['❄', '❅', '❆'];
+            for (let i = 0; i < 24; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[i % symbols.length];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 12 + 11) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                flake.style.animationDelay = (-Math.random() * 8) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        window.showToast = function(msg, iconName = "sparkles") {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = msg;
+            iconEl.setAttribute('data-lucide', iconName);
+            lucide.createIcons();
+
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3500);
+        };
+
+        window.switchView = function(viewName) {
+            document.getElementById('view-loading').classList.add('hidden');
+            document.getElementById('view-create').classList.add('hidden');
+            document.getElementById('view-room').classList.add('hidden');
+
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.goHome = function() {
+            if (unsubscribeRoom) {
+                unsubscribeRoom();
+                unsubscribeRoom = null;
+            }
+            currentRoomId = null;
+            try {
+                const url = new URL(window.location);
+                url.searchParams.delete('sala');
+                url.hash = '';
+                window.history.pushState({}, '', url);
+            } catch (e) {}
+            switchView('create');
+        };
+
+        // ==========================================
+        // LÓGICA DE CREACIÓN DEL SORTEO
+        // ==========================================
+
+        window.addParticipantFromInput = function(e) {
+            e.preventDefault();
+            const input = document.getElementById('input-participant');
+            const rawName = input.value.trim();
+            if (!rawName) return;
+
+            addSingleName(rawName);
+            input.value = '';
+            input.focus();
+        };
+
+        function addSingleName(name) {
+            const cleanName = name.replace(/\s+/g, ' ').trim();
+            if (!cleanName) return;
+
+            const exists = draftParticipants.some(p => p.toLowerCase() === cleanName.toLowerCase());
+            if (exists) {
+                showToast(`"${cleanName}" ya está en la lista.`, "info");
+                return;
+            }
+
+            draftParticipants.push(cleanName);
+            renderDraftParticipants();
+        }
+
+        window.removeDraftParticipant = function(index) {
+            draftParticipants.splice(index, 1);
+            renderDraftParticipants();
+        };
+
+        window.toggleBulkPaste = function() {
+            const box = document.getElementById('bulk-paste-box');
+            box.classList.toggle('hidden');
+        };
+
+        window.processBulkPaste = function() {
+            const textarea = document.getElementById('textarea-bulk');
+            const lines = textarea.value.split(/[\n,]+/);
+            let added = 0;
+            lines.forEach(line => {
+                const clean = line.trim();
+                if (clean && !draftParticipants.some(p => p.toLowerCase() === clean.toLowerCase())) {
+                    draftParticipants.push(clean);
+                    added++;
+                }
+            });
+            textarea.value = '';
+            toggleBulkPaste();
+            renderDraftParticipants();
+            if (added > 0) showToast(`Se agregaron ${added} participantes.`, "user-plus");
+        };
+
+        function renderDraftParticipants() {
+            const container = document.getElementById('create-participants-list');
+            const badge = document.getElementById('participant-count-badge');
+            badge.textContent = draftParticipants.length;
+
+            if (draftParticipants.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 w-full text-center py-2">Agrega al menos 3 participantes para iniciar el sorteo.</p>`;
+                return;
+            }
+
+            container.innerHTML = draftParticipants.map((name, idx) => `
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-medium text-white animate-pop-reveal">
+                    <span>🎄 ${escapeHtml(name)}</span>
+                    <button type="button" onclick="removeDraftParticipant(${idx})" class="text-slate-400 hover:text-red-400 transition" title="Eliminar">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </span>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function generateSecretSantaDerangement(names) {
+            const shuffled = [...names];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+
+            const assignments = {};
+            for (let i = 0; i < shuffled.length; i++) {
+                const giver = shuffled[i];
+                const receiver = shuffled[(i + 1) % shuffled.length];
+                assignments[giver] = receiver;
+            }
+            return assignments;
+        }
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        window.createExchangeRoom = async function() {
+            const titleInput = document.getElementById('input-title').value.trim();
+            const budgetInput = document.getElementById('input-budget').value.trim();
+
+            if (!titleInput) {
+                showToast("Por favor escribe un nombre para el intercambio.", "alert-circle");
+                document.getElementById('input-title').focus();
+                return;
+            }
+
+            if (draftParticipants.length < 3) {
+                showToast("Necesitas al menos 3 participantes para hacer un intercambio.", "users");
+                return;
+            }
+
+            const btn = document.getElementById('btn-create-room');
+            btn.disabled = true;
+            btn.innerHTML = `<span>Creando sala mágica...</span>`;
+
+            try {
+                const roomId = generateRoomCode();
+                const assignments = generateSecretSantaDerangement(draftParticipants);
+
+                const sortedNames = [...draftParticipants].sort((a, b) => a.localeCompare(b));
+                const participantsMap = {};
+                sortedNames.forEach(name => {
+                    participantsMap[name] = {
+                        name: name,
+                        target: assignments[name],
+                        claimed: false,
+                        claimedAt: null
+                    };
+                });
+
+                const roomPayload = {
+                    id: roomId,
+                    title: titleInput,
+                    budget: budgetInput || "",
+                    participantOrder: sortedNames,
+                    participants: participantsMap,
+                    createdAt: Date.now(),
+                    createdBy: currentUser ? currentUser.uid : 'host'
+                };
+
+                if (!useLocalFallback && db) {
+                    const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'secret_santa_rooms', roomId);
+                    await setDoc(roomRef, roomPayload);
+                } else {
+                    const localDb = getLocalRoomsDB();
+                    localDb[roomId] = roomPayload;
+                    saveLocalRoomsDB(localDb);
+                }
+
+                try {
+                    if (window.location.protocol.startsWith('http')) {
+                        const url = new URL(window.location.href);
+                        url.searchParams.set('sala', roomId);
+                        window.history.pushState({}, '', url);
+                    }
+                } catch (urlErr) {
+                    console.warn("No se pudo modificar la barra de direcciones:", urlErr);
+                }
+
+                showToast("¡Sorteo creado! Comparte el link o código con tu grupo.", "check-circle");
+                await joinRoomById(roomId);
+
+            } catch (err) {
+                console.error("Error al crear sala:", err);
+                showToast("Hubo un error al crear la sala. Revisa las reglas de Firestore.", "alert-circle");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="wand-2" class="w-5 h-5 text-amber-200"></i><span>Crear Sorteo y Generar Link</span>`;
+                lucide.createIcons();
+            }
+        };
+
+        // ==========================================
+        // LÓGICA DE SALA Y PARTICIPANTES EN VIVO
+        // ==========================================
+
+        async function joinRoomById(roomId) {
+            switchView('loading');
+
+            if (unsubscribeRoom) {
+                unsubscribeRoom();
+                unsubscribeRoom = null;
+            }
+
+            if (useLocalFallback || !db) {
+                const localDb = getLocalRoomsDB();
+                const room = localDb[roomId];
+                if (!room) {
+                    showToast(`No se encontró ninguna sala con el código "${roomId}".`, "search-x");
+                    switchView('create');
+                    return;
+                }
+                currentRoomId = roomId;
+                currentRoomData = room;
+                renderRoomUI();
+                switchView('room');
+
+                const storageListener = (e) => {
+                    if (e.key === 'secret_santa_rooms_db') {
+                        const updated = getLocalRoomsDB()[roomId];
+                        if (updated) {
+                            currentRoomData = updated;
+                            renderRoomUI();
+                        }
+                    }
+                };
+                window.addEventListener('storage', storageListener);
+                unsubscribeRoom = () => window.removeEventListener('storage', storageListener);
+                return;
+            }
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'secret_santa_rooms', roomId);
+
+            try {
+                const snap = await getDoc(roomRef);
+                if (!snap.exists()) {
+                    showToast(`No se encontró ninguna sala con el código "${roomId}".`, "search-x");
+                    switchView('create');
+                    return;
+                }
+
+                currentRoomId = roomId;
+
+                unsubscribeRoom = onSnapshot(roomRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        currentRoomData = docSnap.data();
+                        renderRoomUI();
+                        switchView('room');
+                    }
+                }, (error) => {
+                    console.error("Error en tiempo real:", error);
+                    showToast("Se perdió la sincronización en vivo.", "wifi-off");
+                });
+
+            } catch (err) {
+                console.error("Error al entrar a sala:", err);
+                showToast("Error al abrir la sala.", "alert-circle");
+                switchView('create');
+            }
+        }
+
+        function renderRoomUI() {
+            if (!currentRoomData) return;
+
+            document.getElementById('room-code-display').textContent = currentRoomData.id;
+            document.getElementById('room-title-display').textContent = currentRoomData.title;
+
+            const shareInput = document.getElementById('share-url-input');
+            if (shareInput) {
+                shareInput.value = getShareUrl();
+            }
+
+            const budgetBadge = document.getElementById('room-budget-badge');
+            if (currentRoomData.budget) {
+                budgetBadge.textContent = `🎁 ${currentRoomData.budget}`;
+                budgetBadge.classList.remove('hidden');
+            } else {
+                budgetBadge.classList.add('hidden');
+            }
+
+            const order = currentRoomData.participantOrder || Object.keys(currentRoomData.participants);
+            const participants = currentRoomData.participants;
+
+            const available = [];
+            const claimed = [];
+
+            order.forEach(name => {
+                const p = participants[name];
+                if (p && p.claimed) {
+                    claimed.push(p);
+                } else if (p) {
+                    available.push(p);
+                }
+            });
+
+            const total = order.length;
+            const claimedCount = claimed.length;
+            const percent = total > 0 ? Math.round((claimedCount / total) * 100) : 0;
+
+            document.getElementById('progress-text').textContent = `${claimedCount} de ${total} han sacado su papelito`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            checkSavedLocalTicket();
+
+            const availableGrid = document.getElementById('available-grid');
+            const allDoneBox = document.getElementById('all-done-box');
+
+            if (available.length === 0) {
+                availableGrid.innerHTML = '';
+                availableGrid.classList.add('hidden');
+                allDoneBox.classList.remove('hidden');
+            } else {
+                availableGrid.classList.remove('hidden');
+                allDoneBox.classList.add('hidden');
+
+                availableGrid.innerHTML = available.map(p => `
+                    <button onclick="openConfirmModal('${escapeJsString(p.name)}')"
+                        class="group flex items-center justify-between p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-700/90 border border-slate-700 hover:border-amber-400/60 transition-all text-left shadow-md active:scale-[0.98]">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500/20 to-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300 font-bold text-sm group-hover:scale-110 transition">
+                                ${escapeHtml(p.name.charAt(0).toUpperCase())}
+                            </div>
+                            <div>
+                                <span class="font-bold text-white block text-base group-hover:text-amber-300 transition">🎁 ${escapeHtml(p.name)}</span>
+                                <span class="text-[11px] text-slate-400">Disponible • Toca para elegir</span>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-1 transition"></i>
+                    </button>
+                `).join('');
+            }
+
+            const claimedSection = document.getElementById('claimed-section');
+            const claimedList = document.getElementById('claimed-list');
+
+            if (claimed.length > 0) {
+                claimedSection.classList.remove('hidden');
+                claimedList.innerHTML = claimed.map(p => `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400 line-through decoration-slate-600">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>
+                        <span>${escapeHtml(p.name)}</span>
+                    </span>
+                `).join('');
+            } else {
+                claimedSection.classList.add('hidden');
+            }
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // FLUJO DE SELECCIÓN Y REVELACIÓN
+        // ==========================================
+
+        window.openConfirmModal = function(personName) {
+            const saved = getSavedLocalTicket(currentRoomId);
+            if (saved && saved.giver !== personName) {
+                showToast(`En este dispositivo ya sacaste el papelito de ${saved.giver}.`, "shield-alert");
+                return;
+            }
+
+            selectedCandidateName = personName;
+            document.getElementById('confirm-person-name').textContent = personName;
+
+            const modal = document.getElementById('modal-confirm');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeConfirmModal = function() {
+            selectedCandidateName = null;
+            const modal = document.getElementById('modal-confirm');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.confirmAndReveal = async function() {
+            if (!selectedCandidateName || !currentRoomId || !currentRoomData) return;
+
+            const giverName = selectedCandidateName;
+            const personRecord = currentRoomData.participants[giverName];
+
+            if (!personRecord) return;
+
+            if (personRecord.claimed) {
+                closeConfirmModal();
+                showToast("¡Ups! Alguien acaba de tomar ese nombre hace un segundo.", "alert-circle");
+                return;
+            }
+
+            const btn = document.getElementById('btn-confirm-draw');
+            btn.disabled = true;
+            btn.innerHTML = `<span>Abriendo...</span>`;
+
+            try {
+                if (!useLocalFallback && db) {
+                    const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'secret_santa_rooms', currentRoomId);
+                    await updateDoc(roomRef, {
+                        [`participants.${giverName}.claimed`]: true,
+                        [`participants.${giverName}.claimedAt`]: Date.now()
+                    });
+                } else {
+                    const localDb = getLocalRoomsDB();
+                    if (localDb[currentRoomId] && localDb[currentRoomId].participants[giverName]) {
+                        localDb[currentRoomId].participants[giverName].claimed = true;
+                        localDb[currentRoomId].participants[giverName].claimedAt = Date.now();
+                        saveLocalRoomsDB(localDb);
+                        currentRoomData = localDb[currentRoomId];
+                        renderRoomUI();
+                    }
+                }
+
+                const targetName = personRecord.target;
+                saveLocalTicket(currentRoomId, giverName, targetName);
+
+                closeConfirmModal();
+                prepareRevealModal(giverName, targetName, false);
+
+            } catch (err) {
+                console.error("Error al reclamar papelito:", err);
+                showToast("Error de red al abrir tu papelito. Intenta de nuevo.", "alert-circle");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="gift" class="w-4 h-4"></i><span>Sí, abrir mi regalo</span>`;
+                lucide.createIcons();
+            }
+        };
+
+        function prepareRevealModal(giverName, targetName, skipBoxAnimation = false) {
+            activeRevealData = { giver: giverName, target: targetName };
+
+            document.getElementById('reveal-giver-title').textContent = giverName;
+            document.getElementById('revealed-receiver-name').textContent = targetName;
+
+            const budgetReminder = document.getElementById('reveal-budget-reminder');
+            if (currentRoomData && currentRoomData.budget) {
+                budgetReminder.textContent = `Recuerda: ${currentRoomData.budget}`;
+                budgetReminder.classList.remove('hidden');
+            } else {
+                budgetReminder.classList.add('hidden');
+            }
+
+            const stageBox = document.getElementById('reveal-stage-box');
+            const stageResult = document.getElementById('reveal-stage-result');
+            const giftTrigger = document.getElementById('gift-box-trigger');
+
+            giftTrigger.classList.remove('animate-shake-gift');
+
+            if (skipBoxAnimation) {
+                stageBox.classList.add('hidden');
+                stageResult.classList.remove('hidden');
+            } else {
+                stageBox.classList.remove('hidden');
+                stageResult.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('modal-reveal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        window.triggerGiftOpenAnimation = function() {
+            const giftTrigger = document.getElementById('gift-box-trigger');
+            giftTrigger.classList.remove('animate-float');
+            giftTrigger.classList.add('animate-shake-gift');
+
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 150]);
+            }
+
+            setTimeout(() => {
+                document.getElementById('reveal-stage-box').classList.add('hidden');
+                document.getElementById('reveal-stage-result').classList.remove('hidden');
+                launchFestiveConfetti();
+            }, 850);
+        };
+
+        window.closeRevealModal = function() {
+            const modal = document.getElementById('modal-reveal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            checkSavedLocalTicket();
+        };
+
+        function launchFestiveConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#fbbf24', '#ef4444', '#10b981', '#ffffff']
+                });
+            }
+        }
+
+        // ==========================================
+        // PERSISTENCIA LOCAL EN EL DISPOSITIVO
+        // ==========================================
+
+        function getStorageKey(roomId) {
+            return `secret_santa_ticket_${appId}_${roomId}`;
+        }
+
+        function saveLocalTicket(roomId, giver, target) {
+            try {
+                localStorage.setItem(getStorageKey(roomId), JSON.stringify({
+                    giver,
+                    target,
+                    savedAt: Date.now()
+                }));
+            } catch (e) {}
+        }
+
+        function getSavedLocalTicket(roomId) {
+            try {
+                const raw = localStorage.getItem(getStorageKey(roomId));
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function checkSavedLocalTicket() {
+            if (!currentRoomId) return;
+            const saved = getSavedLocalTicket(currentRoomId);
+            const banner = document.getElementById('saved-result-banner');
+
+            if (saved && saved.giver && saved.target) {
+                document.getElementById('saved-giver-name').textContent = saved.giver;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        window.reopenSavedReveal = function() {
+            if (!currentRoomId) return;
+            const saved = getSavedLocalTicket(currentRoomId);
+            if (saved) {
+                prepareRevealModal(saved.giver, saved.target, true);
+            }
+        };
+
+        // ==========================================
+        // COMPARTIR Y UNIRSE A SALA
+        // ==========================================
+
+        function getShareUrl() {
+            if (window.location.protocol.startsWith('http') && window.location.origin !== 'null') {
+                const url = new URL(window.location.origin + window.location.pathname);
+                url.searchParams.set('sala', currentRoomId);
+                return url.toString();
+            }
+            return `Código de Sala: ${currentRoomId} (Publica la página para obtener tu enlace web)`;
+        }
+
+        window.copyShareLink = function() {
+            if (!currentRoomId) return;
+            const shareUrl = getShareUrl();
+
+            const tempInput = document.createElement('input');
+            tempInput.value = shareUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            if (shareUrl.startsWith('http')) {
+                showToast("¡Enlace copiado! Pégalo en tu grupo.", "check");
+            } else {
+                showToast(`Código ${currentRoomId} copiado.`, "info");
+            }
+        };
+
+        window.shareWhatsApp = function() {
+            if (!currentRoomId || !currentRoomData) return;
+            const shareUrl = getShareUrl();
+            const budgetText = currentRoomData.budget ? `\n💰 *Regla/Presupuesto:* ${currentRoomData.budget}` : '';
+            const linkSection = shareUrl.startsWith('http')
+                ? `\n\nEntra al siguiente enlace, toca tu nombre y descubre en secreto a quién te tocó regalar:\n👉 ${shareUrl}\n\n🔑 Código de sala: *${currentRoomId}*`
+                : `\n\n🔑 Entra a la app e ingresa el código de sala: *${currentRoomId}*`;
+
+            const message = `🎁 *¡Ya está listo el sorteo para "${currentRoomData.title}"!* 🎄${budgetText}${linkSection}`;
+
+            const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        };
+
+        window.openJoinModal = function() {
+            const modal = document.getElementById('modal-join');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('input-join-code').focus();
+        };
+
+        window.closeJoinModal = function() {
+            const modal = document.getElementById('modal-join');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.submitJoinRoom = async function(e) {
+            e.preventDefault();
+            const code = document.getElementById('input-join-code').value.trim().toUpperCase();
+            if (!code) return;
+
+            closeJoinModal();
+            const url = new URL(window.location);
+            url.searchParams.set('sala', code);
+            window.history.pushState({}, '', url);
+            await joinRoomById(code);
+        };
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function escapeJsString(str) {
+            return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
