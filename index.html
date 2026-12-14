@@ -36,7 +36,6 @@
       overflow-x: hidden;
     }
 
-    /* Capa de copos de nieve cayendo */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -59,18 +58,11 @@
     }
 
     @keyframes snowfall {
-      0% {
-        transform: translate3d(0, -10vh, 0) rotate(0deg);
-      }
-      50% {
-        transform: translate3d(18px, 50vh, 0) rotate(180deg);
-      }
-      100% {
-        transform: translate3d(-14px, 110vh, 0) rotate(360deg);
-      }
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+      50% { transform: translate3d(18px, 50vh, 0) rotate(180deg); }
+      100% { transform: translate3d(-14px, 110vh, 0) rotate(360deg); }
     }
 
-    /* Franja de pinos navideños en la parte inferior */
     .pine-forest {
       position: fixed;
       left: 0;
@@ -141,9 +133,7 @@
       font-size: 0.92rem;
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
+    .field { margin-bottom: 14px; }
 
     label {
       display: block;
@@ -163,18 +153,14 @@
       outline: none;
     }
 
-    input:focus {
-      border-color: #4ade80;
-    }
+    input:focus { border-color: #4ade80; }
 
     .row-add {
       display: flex;
       gap: 10px;
     }
 
-    .row-add input {
-      flex: 1;
-    }
+    .row-add input { flex: 1; }
 
     button {
       border: none;
@@ -183,17 +169,12 @@
       font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    button:active {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-add {
       background: linear-gradient(135deg, #16a34a, #15803d);
@@ -210,15 +191,8 @@
       margin-top: 6px;
     }
 
-    .btn-green {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: #334155;
-      color: #f8fafc;
-    }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
 
     .chips {
       display: flex;
@@ -242,7 +216,7 @@
     .chip button {
       background: transparent;
       color: #fca5a5;
-      padding: 0;
+      padding: 0 2px;
       font-size: 1rem;
       line-height: 1;
     }
@@ -330,13 +304,8 @@
       text-align: center;
     }
 
-    .error {
-      color: #fca5a5;
-    }
-
-    .hidden {
-      display: none;
-    }
+    .error { color: #fca5a5; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
@@ -374,7 +343,7 @@
       <div class="field">
         <label for="participantInput">Agregar participante (mínimo 3)</label>
         <div class="row-add">
-          <input id="participantInput" type="text" placeholder="Escribe un nombre..." />
+          <input id="participantInput" type="text" placeholder="Escribe un nombre..." autocomplete="off" />
           <button id="addBtn" type="button" class="btn-add">+ Agregar</button>
         </div>
         <div id="chipsList" class="chips"></div>
@@ -402,7 +371,6 @@
       <h2 id="roomHeading" style="margin: 0 0 6px; font-size: 1.3rem;"></h2>
       <div id="roomBudget" style="color: var(--gold); font-size: 0.92rem; margin-bottom: 12px;"></div>
 
-      <!-- Vista cuando este dispositivo ya tomó su turno -->
       <div id="myAssignmentBox" class="reveal-card hidden">
         <div style="color: var(--muted); font-size: 0.92rem;">Tu turno quedó registrado en este dispositivo:</div>
         <div style="margin-top: 8px; font-size: 1rem;">
@@ -415,7 +383,6 @@
         </p>
       </div>
 
-      <!-- Vista para elegir nombre -->
       <div id="pickSection">
         <p style="margin: 0; color: var(--muted); font-size: 0.94rem;">
           Toca <strong>tu nombre</strong> para descubrir a quién le regalarás (solo podrás elegir una vez):
@@ -439,7 +406,7 @@
   </div>
 
   <script>
-    // Copos de nieve cayendo en pantalla
+    // Copos de nieve
     (function createSnowflakes() {
       const layer = document.getElementById("snowLayer");
       if (!layer) return;
@@ -457,6 +424,86 @@
         layer.appendChild(span);
       }
     })();
+
+    // Lista de participantes
+    window.__participantsDraft = [];
+
+    window.__renderDraftChips = function () {
+      const chipsListEl = document.getElementById("chipsList");
+      if (!chipsListEl) return;
+      chipsListEl.innerHTML = "";
+      window.__participantsDraft.forEach((name, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+
+        const label = document.createElement("span");
+        label.textContent = `🎄 ${name}`;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.textContent = "✕";
+        removeBtn.title = "Quitar";
+        removeBtn.addEventListener("click", () => {
+          window.__participantsDraft.splice(idx, 1);
+          window.__renderDraftChips();
+        });
+
+        chip.appendChild(label);
+        chip.appendChild(removeBtn);
+        chipsListEl.appendChild(chip);
+      });
+    };
+
+    window.__addDraftParticipant = function () {
+      const inputEl = document.getElementById("participantInput");
+      const msgEl = document.getElementById("createMsg");
+      if (!inputEl) return;
+
+      const clean = inputEl.value.trim();
+      if (!clean) return;
+
+      const exists = window.__participantsDraft.some(
+        (n) => n.toLowerCase() === clean.toLowerCase()
+      );
+      if (exists) {
+        if (msgEl) {
+          msgEl.textContent = "Ese nombre ya está en la lista.";
+          msgEl.className = "msg error";
+        }
+        return;
+      }
+
+      window.__participantsDraft.push(clean);
+      inputEl.value = "";
+      if (msgEl) {
+        msgEl.textContent = "";
+        msgEl.className = "msg";
+      }
+      window.__renderDraftChips();
+    };
+
+    // FIX importante: que los botones funcionen siempre
+    function setupAddParticipants() {
+      const addBtn = document.getElementById("addBtn");
+      const inputEl = document.getElementById("participantInput");
+      if (addBtn) {
+        addBtn.addEventListener("click", () => window.__addDraftParticipant());
+      }
+      if (inputEl) {
+        inputEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            window.__addDraftParticipant();
+          }
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setupAddParticipants);
+    } else {
+      setupAddParticipants();
+    }
   </script>
 
   <script type="module">
@@ -485,9 +532,6 @@
     const roomView = document.getElementById("roomView");
     const roomTitleEl = document.getElementById("roomTitle");
     const budgetInputEl = document.getElementById("budgetInput");
-    const participantInputEl = document.getElementById("participantInput");
-    const addBtn = document.getElementById("addBtn");
-    const chipsListEl = document.getElementById("chipsList");
     const createRoomBtn = document.getElementById("createRoomBtn");
     const createMsgEl = document.getElementById("createMsg");
 
@@ -507,10 +551,10 @@
     const claimedCountEl = document.getElementById("claimedCount");
     const newRoomBtn = document.getElementById("newRoomBtn");
 
-    let participantsDraft = [];
     let currentRoomId = null;
     let currentRoomData = null;
     let isPicking = false;
+    let unsubscribe = null;
 
     function storageKey(roomId) {
       return `intercambio_bloqueado_${roomId}`;
@@ -528,63 +572,8 @@
     function savePick(roomId, picker, target) {
       try {
         localStorage.setItem(storageKey(roomId), JSON.stringify({ picker, target }));
-      } catch {
-        // Ignorar si localStorage no está disponible
-      }
+      } catch {}
     }
-
-    function renderChips() {
-      chipsListEl.innerHTML = "";
-      participantsDraft.forEach((name, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
-
-        const label = document.createElement("span");
-        label.textContent = `🎄 ${name}`;
-
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.textContent = "✕";
-        removeBtn.title = "Quitar";
-        removeBtn.addEventListener("click", () => {
-          participantsDraft.splice(idx, 1);
-          renderChips();
-        });
-
-        chip.appendChild(label);
-        chip.appendChild(removeBtn);
-        chipsListEl.appendChild(chip);
-      });
-    }
-
-    function addParticipantFromInput() {
-      const clean = participantInputEl.value.trim();
-      if (!clean) return;
-
-      const exists = participantsDraft.some(
-        (n) => n.toLowerCase() === clean.toLowerCase()
-      );
-      if (exists) {
-        createMsgEl.textContent = "Ese nombre ya está en la lista.";
-        createMsgEl.className = "msg error";
-        return;
-      }
-
-      participantsDraft.push(clean);
-      participantInputEl.value = "";
-      createMsgEl.textContent = "";
-      createMsgEl.className = "msg";
-      renderChips();
-      participantInputEl.focus();
-    }
-
-    addBtn.addEventListener("click", addParticipantFromInput);
-    participantInputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        addParticipantFromInput();
-      }
-    });
 
     function generateDerangement(names) {
       const n = names.length;
@@ -597,7 +586,7 @@
 
         for (let i = 0; i < n; i++) {
           const giver = names[i];
-          const candidates = pool.filter((candidate) => candidate !== giver);
+          const candidates = pool.filter((c) => c !== giver);
           if (candidates.length === 0) {
             valid = false;
             break;
@@ -615,14 +604,15 @@
     createRoomBtn.addEventListener("click", async () => {
       const title = roomTitleEl.value.trim() || "Intercambio de Regalos";
       const budget = budgetInputEl.value.trim();
+      const list = window.__participantsDraft || [];
 
-      if (participantsDraft.length < 3) {
+      if (list.length < 3) {
         createMsgEl.textContent = "Agrega al menos 3 participantes con el botón + Agregar.";
         createMsgEl.className = "msg error";
         return;
       }
 
-      const assignments = generateDerangement(participantsDraft);
+      const assignments = generateDerangement(list);
       if (!assignments) {
         createMsgEl.textContent = "No se pudo armar el sorteo. Intenta de nuevo.";
         createMsgEl.className = "msg error";
@@ -639,8 +629,8 @@
         await setDoc(doc(db, "rooms", roomId), {
           title,
           budget,
-          participants: [...participantsDraft],
-          available: [...participantsDraft],
+          participants: [...list],
+          available: [...list],
           assignments,
           claimed: {}
         });
@@ -652,7 +642,7 @@
         openRoom(roomId);
       } catch (err) {
         console.error(err);
-        createMsgEl.textContent = "Error al guardar en Firestore. Revisa las reglas de prueba en Firebase.";
+        createMsgEl.textContent = "Error al guardar en Firestore. Revisa las reglas de Firebase.";
         createMsgEl.className = "msg error";
         createRoomBtn.disabled = false;
       }
@@ -671,25 +661,20 @@
       );
       whatsappBtn.href = `https://wa.me/?text=${waText}`;
 
+      if (unsubscribe) {
+        unsubscribe();
+        unsubscribe = null;
+      }
+
       const roomRef = doc(db, "rooms", roomId);
-      onSnapshot(roomRef, (snap) => {
+      unsubscribe = onSnapshot(roomRef, (snap) => {
         if (!snap.exists()) {
           roomMsgEl.textContent = "Esta sala no existe o fue eliminada.";
           roomMsgEl.className = "msg error";
           return;
         }
         currentRoomData = snap.data();
-        renderRoom();
-      });
-    }
-
-    function renderRoom() {
-      if (!currentRoomData) return;
-
-      roomHeadingEl.textContent = currentRoomData.title || "Intercambio de Regalos";
-      if (currentRoomData.budget) {
-        roomBudgetEl.textContent = `Presupuesto sugerido: ${currentRoomData.budget}`;
-        myBudgetBadgeEl.textContent = `Presupuesto: ${currentRoomData.budget}`;
-        myBudgetBadgeEl.classList.remove("hidden");
-      } else {
-        roomB
+        renderRoomUI();
+      }, (error) => {
+        console.error(error);
+        roomM
