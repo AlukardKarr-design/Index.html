@@ -328,7 +328,6 @@
     <h1>🎁 Intercambio de Regalos</h1>
     <p class="subtitle">Sorteo navideño en tiempo real • Un solo turno por participante</p>
 
-    <!-- PANTALLA 1: CREAR SALA -->
     <section id="createView">
       <div class="field">
         <label for="roomTitle">Nombre del intercambio</label>
@@ -355,7 +354,6 @@
       <div id="createMsg" class="msg"></div>
     </section>
 
-    <!-- PANTALLA 2: SALA ACTIVA -->
     <section id="roomView" class="hidden">
       <div class="share-box">
         <div style="font-weight: 700; font-size: 1rem;">Comparte este enlace con los participantes:</div>
@@ -406,7 +404,6 @@
   </div>
 
   <script>
-    // Copos de nieve
     (function createSnowflakes() {
       const layer = document.getElementById("snowLayer");
       if (!layer) return;
@@ -425,7 +422,6 @@
       }
     })();
 
-    // Lista de participantes
     window.__participantsDraft = [];
 
     window.__renderDraftChips = function () {
@@ -482,7 +478,6 @@
       window.__renderDraftChips();
     };
 
-    // FIX importante: que los botones funcionen siempre
     function setupAddParticipants() {
       const addBtn = document.getElementById("addBtn");
       const inputEl = document.getElementById("participantInput");
@@ -639,6 +634,8 @@
         url.searchParams.set("sala", roomId);
         window.history.pushState({}, "", url.toString());
 
+        createRoomBtn.disabled = false;
+        createMsgEl.textContent = "";
         openRoom(roomId);
       } catch (err) {
         console.error(err);
@@ -652,6 +649,8 @@
       currentRoomId = roomId;
       createView.classList.add("hidden");
       roomView.classList.remove("hidden");
+      roomMsgEl.textContent = "Cargando sala...";
+      roomMsgEl.className = "msg";
 
       const shareUrl = window.location.href;
       shareUrlInputEl.value = shareUrl;
@@ -677,4 +676,4 @@
         renderRoomUI();
       }, (error) => {
         console.error(error);
-        roomM
+        roomMsgEl.textContent = 
